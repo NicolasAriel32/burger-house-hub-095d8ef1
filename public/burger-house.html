@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es-AR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Burger House · Gestión Inteligente</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#262224;background:#f7f5ef;font:15px system-ui,sans-serif}header,nav,.row,.bar{display:flex;align-items:center;gap:10px}header{background:#24201f;color:white;padding:16px 4%;flex-wrap:wrap}header strong{font-size:22px;letter-spacing:-1px}header b{color:#ffba49}header small{color:#ffcf87}nav{margin:auto;flex-wrap:wrap}button,input,select{font:inherit;color:inherit;border:1px solid #dedbd3;background:white;border-radius:11px;padding:11px 14px;min-height:44px}button{font-weight:650;cursor:pointer}button:hover:enabled{border-color:#ed562b;box-shadow:0 2px 6px #0001}button:disabled{opacity:.5;cursor:default}header button{background:transparent;border-color:transparent;color:#eee}header .active,.cta{background:#ffbb42;color:#211b16;border-color:transparent}#reset{border-color:#695e57}main{max-width:1460px;margin:auto;padding:24px 4% 90px}.bar{justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}.row{justify-content:space-between}h1,h2,p{margin:0 0 12px}h1{letter-spacing:-1.4px;font-size:31px}h2{font-size:20px}small,.muted{color:#6a645e;font-size:13px}small{display:block}section,aside{min-width:0}article,aside,dialog{background:white;border:1px solid #e3ded4;border-radius:18px;padding:18px}aside{position:sticky;top:12px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 345px;align-items:start;gap:24px}.grid{display:grid;gap:13px;grid-template-columns:repeat(auto-fill,minmax(166px,1fr))}.food{padding:9px;text-align:left;border-radius:16px}.food span{display:grid;place-items:center;font-size:54px;height:100px;border-radius:11px;background:var(--t);margin-bottom:10px}.food strong,.food small{margin:5px;display:block}.food i{float:right;font:22px/25px system-ui;text-align:center;border-radius:50%;background:#ffbd47;width:26px}.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.filters button{font-size:13px;border-radius:30px;padding:8px 12px}.filters .active,.dark{background:#262220;color:white}.line{padding:13px 0;border-bottom:1px dashed #dedbd3}.line button{padding:6px;min-width:39px}.line .row{margin-top:7px}.wide,aside input,aside select,dialog select{width:100%;margin-top:10px}label{display:block;margin-top:10px;font-size:14px}input,select{max-width:100%;font-size:16px}.total{font-size:21px;font-weight:750;margin-top:18px}.tag{display:inline-block;font-weight:700;font-size:12px;background:#e0f3e7;color:#175845;padding:6px 10px;border-radius:8px}.empty{text-align:center;padding:32px 8px;color:#6a645e}.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}article{margin-bottom:12px;overflow-wrap:anywhere}article h2{margin-top:5px}article p{margin-top:10px}.warn{color:#a13a22;background:#fff1e8;padding:9px;border-radius:9px}dialog{width:min(410px,95%);color:inherit}dialog::backdrop{background:#17110ecc}.float{display:none}footer{text-align:center;padding:12px;font-size:13px;color:#675d57}#status{padding:10px 4%;background:#fff0d3}#status:empty{display:none}#guide{font-size:14px;background:#fff0d3;border:0;padding:14px;border-radius:12px;margin:0 0 18px}summary{cursor:pointer;font-weight:650}ol{line-height:1.7;padding-left:20px}
+@media(max-width:900px){.layout,.columns{grid-template-columns:1fr}aside{position:static;scroll-margin:10px}.float{display:block;position:fixed;bottom:10px;left:4%;width:92%;box-shadow:0 5px 25px #0002}header{justify-content:space-between;gap:5px}nav{order:4;width:100%;justify-content:center;gap:4px;margin-top:8px}nav button{font-size:14px;padding:8px}header strong{font-size:19px}.grid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:8px}.food{font-size:14px}.bar input{width:100%}h1{font-size:26px}main{padding-top:16px}.filters button{padding:7px 9px}#reset{font-size:13px;padding:8px}.food span{height:78px}.row{flex-wrap:wrap}}
+.float[hidden]{display:none}</style>
+<header><strong><b>BURGER</b> HOUSE<small>DEMO · Gestión Inteligente</small></strong><nav></nav><button id="reset">Reiniciar</button></header>
+<div id="status" role="status"></div><main></main><dialog></dialog><footer>Simulación local · Usá datos ficticios · Sin cobros ni envíos reales</footer>
+<script>
+const products=[
+  { id: 1, nombre: "Classic Cheese", categoria: "Hamburguesas", precio: 7800, emoji: "🍔", stock: 42, activo: true },
+  { id: 2, nombre: "BBQ Bacon", categoria: "Hamburguesas", precio: 9200, emoji: "🥓", stock: 28, activo: true },
+  { id: 3, nombre: "Doble Smash", categoria: "Hamburguesas", precio: 10500, emoji: "🍔", stock: 35, activo: true },
+  { id: 4, nombre: "Veggie Deluxe", categoria: "Hamburguesas", precio: 8400, emoji: "🥬", stock: 18, activo: true },
+  { id: 5, nombre: "Pollo Crispy", categoria: "Hamburguesas", precio: 8600, emoji: "🍗", stock: 22, activo: true },
+  { id: 6, nombre: "Mexicana Picante", categoria: "Hamburguesas", precio: 9400, emoji: "🌶️", stock: 15, activo: true },
+  { id: 7, nombre: "Papas Clásicas", categoria: "Papas", precio: 3500, emoji: "🍟", stock: 80, activo: true },
+  { id: 8, nombre: "Papas Cheddar", categoria: "Papas", precio: 4800, emoji: "🧀", stock: 45, activo: true },
+  { id: 9, nombre: "Papas Rústicas", categoria: "Papas", precio: 4200, emoji: "🥔", stock: 60, activo: true },
+  { id: 10, nombre: "Coca-Cola 500ml", categoria: "Bebidas", precio: 2200, emoji: "🥤", stock: 120, activo: true },
+  { id: 11, nombre: "Sprite 500ml", categoria: "Bebidas", precio: 2200, emoji: "🥤", stock: 95, activo: true },
+  { id: 12, nombre: "Cerveza Artesanal", categoria: "Bebidas", precio: 3800, emoji: "🍺", stock: 40, activo: true },
+  { id: 13, nombre: "Combo Classic", categoria: "Combos", precio: 12500, emoji: "🍱", stock: 50, activo: true },
+  { id: 14, nombre: "Combo Doble", categoria: "Combos", precio: 15800, emoji: "🥡", stock: 38, activo: true },
+  { id: 15, nombre: "Brownie con Helado", categoria: "Postres", precio: 4500, emoji: "🍫", stock: 25, activo: true },
+  { id: 16, nombre: "Cheesecake", categoria: "Postres", precio: 5200, emoji: "🍰", stock: 12, activo: false },
+],key='gi-burger-v1', $=s=>document.querySelector(s),money=n=>'$ '+n.toLocaleString('es-AR'),P=id=>products.find(x=>x.id==id)
+const blank=()=>({orders:[],cart:{},mode:'Retiro',table:'1',note:''})
+let db=blank(),page=0,cat='Todos',query='',notice='',offline=false
+try{db=JSON.parse(localStorage.getItem(key))||blank()}catch{offline=true}
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{offline=true}statusBar()}
+function statusBar(){$('#status').textContent=(offline?'Sin almacenamiento. Los cambios se perderán al recargar. ':'')+notice}
+const items=c=>Object.entries(c),sum=c=>items(c).reduce((v,[id,q])=>v+P(id).precio*q,0),stock=id=>P(id).stock-db.orders.reduce((v,o)=>v+(o.state===4?0:o.cart[id]||0),0)
+const states=['Recibido','En cocina','Listo','Entregado','Anulado'],tabs=['Caja','Cocina','Ventas'],modes=['Retiro','Mesa'],methods=['Efectivo','Tarjeta','Mercado Pago']
+const options=(xs,sel)=>xs.map(x=>'<option '+(x==sel?'selected':'')+'>'+x+'</option>').join('')
+try{page=Number(sessionStorage.getItem(key))||0}catch{}
+function go(n,msg=''){page=n;try{sessionStorage.setItem(key,n)}catch{}notice=msg;render();window.scrollTo(0,0)}
+function render(){
+statusBar()
+$('nav').innerHTML=tabs.map((x,i)=>`<button class="${page===i?'active':''}" onclick="go(${i})">${x}${i===1?' · '+db.orders.filter(o=>o.state<3).length:''}</button>`).join('')
+if(page===0){
+$('main').innerHTML=`<details id="guide"><summary>Cómo probar la demo en 2 minutos</summary><ol><li>Sumá una Classic Cheese y unas Papas Clásicas. El total es $ 11.300.</li><li>Escribí “sin cebolla”, elegí el medio de pago y confirmá la simulación.</li><li>En Cocina, iniciá la preparación, marcá listo y entregá.</li><li>Revisá Ventas y reiniciá para repetir la prueba.</li></ol></details>
+<div class="layout"><section><div class="bar"><div><h1>Nuevo pedido</h1><small>Precios en pesos argentinos</small></div><input type="search" aria-label="Buscar producto" placeholder="Buscar producto…" value="${esc(query)}" oninput="query=this.value;catalog()"></div><div class="filters"></div><div class="grid"></div></section><aside></aside></div>`;catalog();ticket()
+}else if(page===1){
+$('main').innerHTML='<div class="bar"><h1>Comandas</h1><button onclick="go(0)">+ Nuevo pedido</button></div><div class="columns">'+states.slice(0,3).map((x,i)=>{const a=db.orders.filter(o=>o.state===i);return '<section><h2>'+x+' · '+a.length+'</h2>'+(a.map(card).join('')||'<article class="empty">Sin pedidos</article>')+'</section>'}).join('')+'</div>'
+}else{
+let paid=db.orders.filter(o=>o.state!==4),total=paid.reduce((v,o)=>v+sum(o.cart),0)
+$('main').innerHTML=`<h1>Ventas de la demo</h1><p>Desde el último reinicio · Cobros simulados al confirmar el pedido</p><div class="columns"><article>Ventas netas<h2>${money(total)}</h2></article><article>Pedidos vigentes<h2>${paid.length}</h2>Entregados · ${paid.filter(o=>o.state===3).length}</article><article>Anulaciones<h2>${db.orders.length-paid.length}</h2></article></div><article>${methods.map(m=>'<div class="row line">'+m+'<strong>'+money(paid.reduce((v,o)=>v+(o.method===m?sum(o.cart):0),0))+'</strong></div>').join('')}</article><h2>Historial</h2>${[...db.orders].reverse().map(card).join('')||'<article>Confirmá tu primer pedido en Caja.</article>'}`
+}}
+function catalog(){
+const cats=['Todos',...new Set(products.map(p=>p.categoria))],norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+$('.filters').innerHTML=cats.map(x=>`<button class="${cat===x?'active':''}" onclick="cat='${x}';catalog()">${x}</button>`).join('')
+$('.grid').innerHTML=products.filter(p=>(cat==='Todos'||cat===p.categoria)&&norm(p.nombre).includes(norm(query.trim()))).map(p=>{
+let left=stock(p.id)-(db.cart[p.id]||0),ok=p.activo&&left>0
+return `<button class="food" ${ok?'':'disabled'} onclick="change(${p.id},1)"><span style="--t:${['#fff0ca','#ffe1ca','#ffdbd3','#ddeedf','#f0e5cd','#efdef2'][cats.indexOf(p.categoria)-1]}">${p.emoji}</span><strong>${p.nombre}</strong><strong>${ok?'<i>+</i>':''}${money(p.precio)}</strong><small>${!p.activo?'No disponible':left?left+' disponibles':'Agotado'}</small></button>`}).join('')||'<p>Sin resultados. Probá otra búsqueda.</p>'
+}
+function change(id,d){
+let q=(db.cart[id]||0)+d
+if(!P(id).activo||q<0||q>stock(id))return
+if(q)db.cart[id]=q;else delete db.cart[id]
+notice='';save();ticket();catalog()
+}
+function ticket(){
+const c=db.cart,total=sum(c)
+$('aside').innerHTML=`<div class="row"><h2>Pedido #${1001+db.orders.length}</h2><span class="tag">Demo</span></div>
+<label>Modalidad<select onchange="db.mode=this.value;save();ticket()">${options(modes,db.mode)}</select></label>
+${db.mode==='Mesa'?'<label>Mesa<select onchange="db.table=this.value;save()">'+options(Array.from({length:12},(_,i)=>i+1),db.table)+'</select></label>':''}
+${items(c).map(([id,q])=>`<div class="line"><b>${P(id).nombre}</b><div class="row"><div><button aria-label="Restar ${P(id).nombre}" onclick="change(${id},-1)">−</button>　${q}　<button aria-label="Sumar ${P(id).nombre}" onclick="change(${id},1)" ${q>=stock(id)?'disabled':''}>+</button></div><b>${money(q*P(id).precio)}</b></div></div>`).join('')||'<div class="empty">Elegí un producto para empezar.</div>'}
+<label>Nota para cocina<input maxlength="100" placeholder="Ej. sin cebolla" value="${esc(db.note)}" oninput="db.note=this.value;save()"></label><div class="row total">Total <span>${money(total)}</span></div><button class="wide cta" onclick="checkout()" ${total?'':'disabled'}>Simular cobro →</button><small class="empty" style="padding:10px 0 0">Sin movimientos de dinero</small>`
+$('.float')?.remove()
+if(total)$('main').insertAdjacentHTML('beforeend','<button class="float dark" onclick="document.querySelector(\'aside\').scrollIntoView()">Ver pedido · '+money(total)+'</button>');floatVisibility()
+}
+const dlg=$('dialog')
+function ask(title,body,action,fn){
+dlg.innerHTML=`<h2>${title}</h2>${body}<button class="cta wide" id="yes">${action}</button><button class="wide" onclick="dlg.close()">Volver</button>`
+$('#yes').onclick=()=>{if(!dlg.open)return;dlg.close();fn()};dlg.showModal()
+}
+function checkout(){
+if(!sum(db.cart))return
+ask('Cobro simulado',`<p>${money(sum(db.cart))} · No se procesará ningún pago.</p><label>Medio de pago<select id="method">${options(methods)}</select></label>`,'Confirmar y enviar a cocina',()=>{
+if(!sum(db.cart)||items(db.cart).some(([id,q])=>q>stock(id)||!P(id).activo))return
+let id=1001+db.orders.length
+db.orders.push({id,cart:db.cart,note:db.note.trim(),mode:db.mode==='Mesa'?'Mesa '+db.table:'Retiro',method:$('#method').value,state:0,time:new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})})
+db.cart={};db.note='';query='';cat='Todos';save();go(1,'Pedido #'+id+' enviado a cocina · Cobro simulado')
+})}
+function card(o){return `<article><div class="row"><b>#${o.id} · ${o.mode}</b><small>${o.time}</small></div><p><span class="tag">${states[o.state]}</span></p>${items(o.cart).map(([id,q])=>'<div class="line">'+q+' × '+P(id).nombre+'</div>').join('')}${o.note?'<p class="warn">'+esc(o.note)+'</p>':''}<p class="row">${o.method}<b>${money(sum(o.cart))}</b></p>${page===1?`<button class="cta wide" onclick="advance(${o.id},${o.state})">${['Preparar','Marcar listo','Entregar'][o.state]}</button><button class="wide" onclick="cancelOrder(${o.id})">Anular</button>`:''}</article>`}
+function advance(id,from){let o=db.orders.find(x=>x.id===id);if(!o||o.state!==from||from>=3)return;o.state++;save();go(1,'Pedido #'+id+' · '+states[o.state])}
+function cancelOrder(id){let o=db.orders.find(x=>x.id===id);if(!o||o.state>=3)return;ask('¿Anular #'+id+'?','<p>Se devolverá el stock y se descontarán '+money(sum(o.cart))+' de las ventas simuladas.</p>','Confirmar anulación',()=>{o.state=4;save();go(1,'Pedido anulado')})}
+$('#reset').onclick=()=>ask('¿Reiniciar la demo?','<p>Se borrarán el carrito y los pedidos simulados de Burger House en este navegador.</p>','Sí, reiniciar',()=>{db=blank();query='';cat='Todos';save();go(0,'Demo reiniciada')})
+window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){dlg.close();db=JSON.parse(e.newValue);render()}})
+function floatVisibility(){let b=$('.float');if(b)b.hidden=$('aside').getBoundingClientRect().top<innerHeight-100}
+addEventListener('scroll',floatVisibility);addEventListener('resize',floatVisibility)
+render()
+</script></html>
