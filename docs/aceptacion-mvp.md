@@ -1,33 +1,20 @@
-# Gestión Inteligente | Prueba de aceptación de demos
+# Burger House Pro | Aceptación comercial
 
-**Burger House · 12/12/2026 · Apta para demostración local guiada.** Pendiente de validar el enlace público. Esta evaluación cubre la variante independiente en public/burger-house.html. El panel original sigue igual.
+Demo local en public/burger-house.html. El panel original permanece separado. Las imágenes del catálogo fueron generadas con IA. Los datos de ventas son sintéticos. Funciona en un navegador con almacenamiento local, sin pagos reales ni sincronización entre dispositivos.
 
-## Prueba comercial de dos minutos
+## Demostración y valores esperados
 
-Abrí burger-house.html en Chrome. Reiniciá si ya hay pedidos. Mostrá cómo caja y cocina pueden leer la misma comanda en este navegador.
+1. Reiniciá. Hay 6 de 12 mesas ocupadas, 17 comensales y $ 229.200 en cuentas abiertas. Las mesas 5 y 9 piden la cuenta.
+2. Abrí la mesa 1 para dos personas. Sumá Classic Cheese y Papas Clásicas. Probá la sugerencia de bebida calculada por frecuencia de compra y quitá esa bebida. Dejá la nota “Sin cebolla”.
+3. Enviá a cocina, prepará, recargá, marcá listo y entregá. La cuenta sigue abierta por $ 11.300. Sumá una Coca-Cola y repetí la entrega.
+4. Pedí la cuenta, dividí en dos y verificá $ 6.750 por persona. Simulá el cobro. La mesa vuelve a estar libre y la facturación diaria aumenta $ 13.500.
+5. Probá un retiro, anulalo y revisá Ventas. Reiniciá para recuperar el salón inicial.
 
-1. En Caja, elegí Classic Cheese y Papas Clásicas. Comprobá $ 11.300. Elegí Mesa 5 y anotá “Sin cebolla”.
-2. Simulá un cobro con tarjeta. Verificá la mesa, la nota y el importe en Cocina. Pasá por Preparar, Marcar listo y Entregar.
-3. Abrí Ventas. Verificá un pedido entregado y $ 11.300 con tarjeta.
-4. Volvé a Caja, cargá una BBQ Bacon de $ 9.200 y anulala desde Cocina. Comprobá que Ventas mantiene $ 11.300, conserva la anulación y quedan 28 BBQ Bacon disponibles.
-5. Reiniciá. El historial queda vacío y las existencias vuelven al inicio.
+## Evidencia
 
-El stock se mide por producto, sin descontar ingredientes compartidos. Los cobros se simulan al confirmar. La demo guarda sus datos en este navegador. Usá una pestaña para operar y datos inventados. No procesa dinero, no factura ni sincroniza dispositivos.
+Chrome con 1366, 390 y 320 px de ancho. Pasaron las pruebas de dos rondas, sugerencia de bebida, persistencia en preparación, división, liberación, cambio de facturación, anulación de retiro, filtros de tiempo, reinicio y ancho de las vistas medidas. Repetí con Node, Chrome y playwright-core 1.56.1 ejecutando `node tests/burger-house.cjs` desde la raíz. Podés agregar la URL de prueba como argumento.
 
-## Evidencia técnica
-
-Chrome de escritorio con anchos de 1366, 390 y 320 px, altura de 800 px. Las tres ejecuciones pasaron.
-
-| Control | Resultado |
-|---|---|
-| 16 productos, búsqueda sin tildes, filtro, producto inactivo y carrito vacío | Pasó |
-| Agregar, aumentar, restar, total de $ 19.100 y vuelta a $ 11.300 | Pasó |
-| Mesa, nota con etiquetas tratadas como texto, recarga, volver del cobro | Pasó |
-| Pago simulado, pasos de cocina, recarga durante preparación y entrega | Pasó |
-| Anulación, ventas netas, recuperación de stock y tope de 15 Mexicanas | Pasó |
-| Reinicio y recarga, sin errores de JavaScript ni desborde horizontal en las vistas medidas | Pasó |
-
-Para repetir desde la raíz del repositorio con Node, Chrome y playwright-core 1.56.1 disponible, ejecutá `node tests/burger-house.cjs`. Para probar un entorno de prueba aislado, agregá como argumento su URL completa. La prueba reinicia los datos de la demo dentro de un contexto nuevo de navegador.
+Métricas agrega cobros locales a un historial simulado reproducible. Ventas detalla únicamente la sesión local. El stock es por producto. El reparto es informativo con un único medio de pago. La recomendación usa frecuencia de coocurrencia, sin consultar servicios externos.
 
 ## Ficha reutilizable por rubro
 
